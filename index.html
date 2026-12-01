@@ -783,6 +783,11 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .nt-ref{margin-top:var(--space-4);padding-top:var(--space-3);border-top:var(--hairline) solid var(--line);font-family:var(--font-sans);font-size:14px;line-height:24px}
 .nt-ref .label{margin-bottom:4px}
 .nt-ref a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);overflow-wrap:anywhere}
+/* 筆記結尾：電子報導流（只作用在 .nt-body 內） */
+.nt-body .nt-cta{margin-top:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--paper-raised);border:var(--hairline) solid var(--line);border-left:3px solid var(--sage);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-family:var(--font-sans);font-size:15px;line-height:28px;display:flex;flex-direction:column;gap:var(--space-2)}
+.nt-cta-go a{font-weight:500;color:var(--sage-ink);text-decoration:none}
+.nt-cta-go a:hover{text-decoration:underline}
+@media (max-width:720px){ .nt-body .nt-cta{padding:var(--space-3)} }
 </style>
 </head>
 <body>
@@ -883,7 +888,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
           <div>
             <div class="nl-box">
               <h2>訂閱電子報</h2>
-              <p>每月一封，免費訂閱。</p>
+              <p>每月一封，免費訂閱。<br>創刊號預計於 2026.12.24 寄出。</p>
               <p>分享最近的實驗、過程中的觀察，以及一些可以實際試試看的方法。</p>
               <div class="nl-embed" id="nl-embed"></div>
               <p class="nl-note">送出後，請到信箱點選確認信，才算完成訂閱。</p>
@@ -1052,6 +1057,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 <h2><span class="no">04</span>小提醒</h2>
 <div class="aside"><ul><li>提示詞可以依照自己的網站版面及使用習慣調整。</li><li>建議一次只加一個功能，改好後先測試。</li><li>記得保留修改前的檔案，改壞了還可以回到原本的版本。</li><li>地圖位置及出發倒數都是依照行程資料計算的，不代表實際位置或即時交通狀況。</li></ul></div>
 <p>還有一些自己很喜歡的功能，之後再慢慢整理給大家！</p>
+<aside class="nt-cta" aria-label="電子報"><p>如果你也喜歡研究 AI、各種工具，或是生活裡的小實驗，我每個月會整理一些最近的觀察與心得，透過電子報分享。</p><p class="nt-cta-go"><a href="#newsletter">認識 Current State 電子報 →</a></p></aside>
 </template>
 <template id="body-note-travel-site-steps">
 <p>我自己在規劃旅行時，習慣用 Excel 整理行程，但真的出去玩時，用手機打開 Excel 看行程，其實有點麻煩。</p>
@@ -1094,6 +1100,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 <div class="aside"><p>如果網頁要放到網路上，記得不要放訂位代號、航班編號、住宿資訊或尚未出發的詳細行程。</p><p>像 GitHub Pages 這類公開網站，即使沒有主動分享網址，也不代表只有自己看得到。</p><p>如果只是想分享網站的功能，也可以另外做一份示範用的行程。記得連原始檔案裡的私人資料也要移除，不是只把畫面上的文字藏起來就好。</p></div>
 <p>之後會再整理幾個自己很喜歡的功能和相關提示詞，也會分享怎麼把 AI 做出來的網頁放到網路上。</p>
 <p>有興趣的人也可以自己試試看！</p>
+<aside class="nt-cta" aria-label="電子報"><p>如果你也喜歡研究 AI、各種工具，或是生活裡的小實驗，我每個月會整理一些最近的觀察與心得，透過電子報分享。</p><p class="nt-cta-go"><a href="#newsletter">認識 Current State 電子報 →</a></p></aside>
 <div class="nt-ref"><p class="label">參考來源</p><p><a href="https://www.threads.com/share/BAbvf_ideQ" target="_blank" rel="noopener">Threads @madori452｜原始版面提示詞分享</a></p></div>
 </template>
 <template id="body-case-gender-equality-hub">
