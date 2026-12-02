@@ -711,7 +711,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .nt .nt-head h1{font-size:clamp(26px,3.8vw,34px);line-height:1.5;letter-spacing:.04em;font-weight:600}
 .nt .nt-head h1 .t-main{display:block}
 .nt .nt-head h1 .t-sub{display:block;font-weight:500}
-.nt-dek{font-family:var(--font-serif);font-size:18px;line-height:34px;color:var(--ink-muted)}
+.nt-dek{font-family:var(--font-serif);font-size:18px;line-height:34px;color:var(--ink-muted);white-space:pre-line}
 .nt-body{display:flex;flex-direction:column;gap:20px;font-family:var(--font-serif);font-size:17px;line-height:2;letter-spacing:.03em}
 .nt-body h2{font-size:21px;line-height:34px;margin-top:var(--space-5);padding-top:var(--space-3);border-top:var(--hairline) solid var(--line)}
 .nt-body h2 .no{display:block;font-family:var(--font-sans);font-size:12px;line-height:18px;font-weight:500;letter-spacing:.16em;color:var(--ink-muted);margin-bottom:4px}
@@ -1025,8 +1025,8 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 <p>上一篇分享了幾個自己很喜歡的旅遊網站功能，但在製作網站的過程中，我又發現了一個問題。</p>
 <p>網站是自己要用的，如果每次改行程、調整內容，都還要重新找 AI 幫忙，其實也不太方便。</p>
 <p>所以後來又慢慢加了一些可以自己操作的功能，讓網站做完之後，還能依照自己的需求繼續調整。</p>
-<p>這次一樣整理了幾個功能，也附上其中兩個功能的 AI 提示詞，有興趣的人可以接著上一篇的方法繼續試試看！</p>
-<div class="aside nt-jump"><p class="label">本篇提示詞</p><ul><li><a href="#note-travel-site-editable" data-jump="nt-prompt-01">PROMPT 01｜行程內容可編輯</a></li><li><a href="#note-travel-site-editable" data-jump="nt-prompt-02">PROMPT 02｜自訂首頁與旅行階段切換</a></li></ul></div>
+<p>這次一樣整理了幾個功能，也附上這四個功能的 AI 提示詞，有興趣的人可以接著上一篇的方法繼續試試看！</p>
+<div class="aside nt-jump"><p class="label">本篇提示詞</p><ul><li><a href="#note-travel-site-editable" data-jump="nt-prompt-01">PROMPT 01｜行程內容可編輯</a></li><li><a href="#note-travel-site-editable" data-jump="nt-prompt-02">PROMPT 02｜自訂首頁與旅行階段切換</a></li><li><a href="#note-travel-site-editable" data-jump="nt-prompt-03">PROMPT 03｜自訂色調與夜間模式</a></li><li><a href="#note-travel-site-editable" data-jump="nt-prompt-04">PROMPT 04｜雲端同步與私人資料管理</a></li></ul></div>
 <h2><span class="no">01</span>不用改程式，也能自己編輯行程</h2>
 <p>行程常常排了又改，有時候只是想換個景點、調整一下時間，卻還要重新請 AI 修改程式。</p>
 <p>所以我乾脆把編輯功能直接加進網站裡。</p>
@@ -1060,17 +1060,37 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 8. 提供恢復預設配置的功能，還原前需要再次確認。</p><p data-plain="1">請維持原本的網站風格，不要影響其他既有功能，並以手機操作的便利性為優先。</p><p data-plain="1">修改完成後，請告訴我改了哪些地方，並提供測試不同旅行階段的方法。</p></div></div>
 <h2><span class="no">03</span>換個自己喜歡的顏色</h2>
 <p>除了功能之外，我也想把網站設計成自己喜歡的視覺風格。</p>
-<p>所以做了霧灰藍、灰綠和奶茶三種色調（莫蘭迪色調），也加上夜間模式。</p>
+<p>所以做了霧灰藍、灰綠和奶茶三種莫蘭迪色調，也加上夜間模式。</p>
 <p>從圖示、按鈕到不同分頁，都盡量維持同一套手繪風格。</p>
 <p>畢竟是自己要用的，一定要看得舒服吧！</p>
 <figure class="pj-fig"><img src="note-editable-b4-theme.webp" alt="功能概念示意圖卡：同一個畫面分別套用霧灰藍、灰綠、奶茶三種色調和夜間模式，圖示、按鈕和分頁維持同一套手繪風格。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<div class="prompt" id="nt-prompt-03" data-no="03"><p class="prompt-ttl">自訂色調與夜間模式</p><div class="prompt-body"><p data-plain="1">請在目前的行程網站加入自訂色調與夜間模式的功能：</p><p data-plain="1">1. 提供三種低飽和度的莫蘭迪色調，分別為霧灰藍、灰綠及奶茶色。
+2. 每種色調都要有完整的背景色、文字色、卡片色、按鈕色、強調色及邊框色。
+3. 加入夜間模式，降低夜間使用手機時的畫面亮度，並維持文字的可讀性。
+4. 在設定頁面加入色調選擇及夜間模式切換功能，切換後立即套用至整個網站，不需要重新整理。
+5. 將色彩設定集中管理，建議使用 CSS Variables，避免每個頁面分別設定顏色。
+6. 所有頁面、卡片、地圖、圖示、按鈕及彈出視窗，都要配合目前選擇的色調。
+7. 將使用者選擇的色調及夜間模式設定儲存在瀏覽器中，重新開啟網站後仍能保留。
+8. 提供恢復預設色調的功能。</p><p data-plain="1">請維持原本的網站版面、手繪風格及既有功能，並以手機閱讀的舒適度為優先。</p><p data-plain="1">修改完成後，請確認不同色調及夜間模式下的文字對比、按鈕辨識度及各頁面的顯示是否正常。</p></div></div>
 <h2><span class="no">04</span>哪些資料需要同步？</h2>
 <p>因為有時候會用電腦規劃行程，有時候則是用手機查看，所以也希望部分資料可以在不同裝置之間同步。</p>
 <p>目前網站是放在 GitHub Pages，並使用 Firebase 處理部分資料的同步。</p>
 <p>在設計時，我希望把需要跨裝置使用的資料，和只需要留在自己裝置上的私人資料分開處理。</p>
-<p>不過這部分會涉及資料庫設定、存取權限和隱私問題，每個網站的情況也不太一樣，所以這次就先不提供可以直接套用的提示詞。</p>
+<p>不過這部分會涉及資料儲存、存取權限和隱私問題，每個網站的情況也不太一樣，所以建議先請 AI 規劃資料分類和同步架構，確認沒問題後再開始實作。</p>
 <p>如果也想嘗試雲端同步，建議先確認資料會儲存在哪裡、誰可以讀取，以及哪些資料不適合上傳。</p>
+<p>另外，資料只存在自己的手機或瀏覽器裡，也不代表已經加密或絕對安全，手機遺失或使用共用電腦時還是要特別留意。</p>
+<p>下面的提示詞是我整理的建議做法，不代表我的網站已經具備其中所有功能。</p>
 <figure class="pj-fig"><img src="note-editable-b5-sync.webp" alt="功能概念示意圖卡：照片、定位和登機證 QR Code 只留在手機；打勾、記帳、編輯內容和首頁排序透過雲端同步，手機和電腦都看得到。網站放在 GitHub Pages，資料用 Firebase 同步，已儲存的資料離線時也能查看，也可以加到手機主畫面。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<div class="prompt" id="nt-prompt-04" data-no="04"><p class="prompt-ttl">雲端同步與私人資料管理</p><div class="prompt-body"><p data-plain="1">請協助我在目前的行程網站加入跨裝置資料同步功能，並將需要同步的資料與私人資料分開管理。</p><p data-plain="1">1. 先檢查目前網站的資料結構及儲存方式，整理哪些資料適合雲端同步，哪些資料應該留在使用者的裝置上。
+2. 行程修改、待辦清單勾選狀態、記帳資料及首頁卡片排序等，設計成可選擇跨裝置同步的資料。
+3. 私人照片、即時定位、登機證、訂位代號及 QR Code 等敏感資料，預設只儲存在使用者的裝置上，不主動上傳雲端。
+4. 使用 Firebase 作為雲端資料同步服務，並說明如何設定身分驗證、資料庫及存取權限。
+5. 確保只有經過授權的使用者才能讀取及修改對應資料，不要將資料庫設定成任何人都可以存取。請勿為了方便測試而暫時開放資料庫的公開讀寫權限，並測試未登入或未經授權的使用者是否會被拒絕存取。私人資料也不應寫入公開的網站原始檔案、網址參數或除錯紀錄。
+6. 在網路中斷時，仍能查看已經儲存在裝置上的資料；若需要支援離線開啟網站，請另外設計適當的快取機制。
+7. 重新連上網路後，處理尚未同步的修改，並避免不同裝置的資料互相覆蓋。
+8. 加入同步狀態提示，例如同步中、已同步、離線及同步失敗。
+9. 提供清除本機資料及備份資料的方式，並在執行前再次確認。
+10. 如果網站部署在 GitHub Pages，請確認私人資料及敏感憑證沒有被寫入公開的 HTML、JavaScript 或其他原始檔案。</p><p data-plain="1">請先提出資料分類表、同步架構及安全設定方案，等我確認後再開始修改程式。</p><p data-plain="1">請維持原本的網站風格及既有功能。完成後，提供跨裝置同步、離線使用及資料存取權限的測試方法。</p></div></div>
 <h2><span class="no">05</span>幾個小提醒</h2>
 <div class="aside"><ul><li>提示詞可以依照自己的網站功能和使用習慣調整。</li><li>建議一次只增加一個功能，確認可以正常使用後再繼續。</li><li>修改前記得保留原本的檔案，改壞了還可以回到上一個版本。</li><li>儲存在瀏覽器中的資料，不一定會跨裝置同步，清除網站資料時也可能消失。</li><li>這些功能目前都還是在出發前的規劃與測試階段，實際旅行時好不好用，就等旅行結束後再來分享！</li></ul></div>
 <p>一開始，我只是想讓旅行行程更好用。</p>
@@ -1970,7 +1990,7 @@ var CONTENT = [
     layout: "note",
     cat: "方法筆記",
     title: "我的旅遊網站：可編輯功能與 AI 提示詞",
-    summary: "網站做完後，不想每次修改都再找 AI。分享行程編輯、自訂首頁等功能，以及可以直接複製使用的 AI 提示詞。",
+    summary: "網站做完後，不想每次修改都再找 AI。\n分享行程編輯、自訂首頁、色調和雲端同步四個功能，以及可以直接複製使用的 AI 提示詞。",
     tags: ["旅行", "AI 應用", "工具"],
     status: "public",
     featured: false,
@@ -2190,13 +2210,14 @@ CONTENT.forEach(function(c){
 var PUBLIC = CONTENT.filter(function(c){ return c.status === "public"; })
                     .sort(function(a,b){ return a.updated < b.updated ? 1 : -1; });
 
+function oneLine(s){ return String(s).replace(/\s*\n\s*/g, ""); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]; }); }
 function typeChip(t){ var T = TYPES[t]; return '<span class="chip ' + T.cls + '">' + T.name + '</span>'; }
 function card(c, useCat){
   var chip = (useCat && c.cat && c.type === "work") ? '<span class="chip ' + TYPES[c.type].cls + '">' + esc(c.cat) + '</span>' : typeChip(c.type);
   return '<a class="card" href="#' + esc(c.slug) + '">' +
     '<div class="row">' + chip + '</div>' +
-    '<h3>' + esc(c.title) + '</h3><p>' + esc(c.summary) + '</p>' +
+    '<h3>' + esc(c.title) + '</h3><p>' + esc(oneLine(c.summary)) + '</p>' +
     '<div class="foot"><span>' + c.tags.slice(0,2).map(esc).join("・") + '</span><span class="arrow" aria-hidden="true">→</span></div></a>';
 }
 /* 專案列表卡片：概念圖解是選用欄位（card.art），沒有設定時用預設樣式 */
@@ -2438,7 +2459,7 @@ function renderArchive(){
   document.getElementById("arc-count").textContent = "顯示 " + items.length + " / " + PUBLIC.length + " 篇";
   document.getElementById("arc-rows").innerHTML = items.length ? items.map(function(c){
     return '<a class="r" href="#' + esc(c.slug) + '"><span class="label num">' + esc(c.updated) + '</span><span>' + typeChip(c.type) + '</span>' +
-      '<span><span class="rt">' + esc(c.title) + '</span><span class="rs">' + esc(c.summary) + '</span></span>' +
+      '<span><span class="rt">' + esc(c.title) + '</span><span class="rs">' + esc(oneLine(c.summary)) + '</span></span>' +
       '<span class="rtags">' + c.tags.map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</span></a>';
   }).join("") : '<p class="empty" style="margin-top:var(--space-3)">沒有符合條件的內容。試試其他關鍵字，或把篩選改回「全部」。</p>';
   document.querySelectorAll("#v-archive .fbtn").forEach(function(b){ b.setAttribute("aria-pressed", String(state[b.dataset.g] === b.dataset.v)); });
