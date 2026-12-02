@@ -788,6 +788,11 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .nt-cta-go a{font-weight:500;color:var(--sage-ink);text-decoration:none}
 .nt-cta-go a:hover{text-decoration:underline}
 @media (max-width:720px){ .nt-body .nt-cta{padding:var(--space-3)} }
+/* 筆記：提示詞快速導覽（沿用 .aside；只作用在 .nt-body 內） */
+.nt-body .nt-jump ul{list-style:none;padding-left:0}
+.nt-body .nt-jump a{color:var(--sage-ink);text-decoration:none;font-weight:500}
+.nt-body .nt-jump a:hover{text-decoration:underline}
+.nt-body .prompt{scroll-margin-top:var(--space-4)}
 </style>
 </head>
 <body>
@@ -1016,6 +1021,63 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 </div>
 
 <!-- Item bodies: one <template> per public item, keyed by slug -->
+<template id="body-note-travel-site-editable">
+<p>上一篇分享了幾個自己很喜歡的旅遊網站功能，但在製作網站的過程中，我又發現了一個問題。</p>
+<p>網站是自己要用的，如果每次改行程、調整內容，都還要重新找 AI 幫忙，其實也不太方便。</p>
+<p>所以後來又慢慢加了一些可以自己操作的功能，讓網站做完之後，還能依照自己的需求繼續調整。</p>
+<p>這次一樣整理了幾個功能，也附上其中兩個功能的 AI 提示詞，有興趣的人可以接著上一篇的方法繼續試試看！</p>
+<div class="aside nt-jump"><p class="label">本篇提示詞</p><ul><li><a href="#note-travel-site-editable" data-jump="nt-prompt-01">PROMPT 01｜行程內容可編輯</a></li><li><a href="#note-travel-site-editable" data-jump="nt-prompt-02">PROMPT 02｜自訂首頁與旅行階段切換</a></li></ul></div>
+<h2><span class="no">01</span>不用改程式，也能自己編輯行程</h2>
+<p>行程常常排了又改，有時候只是想換個景點、調整一下時間，卻還要重新請 AI 修改程式。</p>
+<p>所以我乾脆把編輯功能直接加進網站裡。</p>
+<p>除了可以自己新增、修改或刪除行程，修改時間後也會自動重新排序。時間軸和地圖站點則可以分開編輯。</p>
+<p>另外也加了刪除確認和還原預設值的功能，避免自己不小心改錯。</p>
+<figure class="pj-fig"><img src="note-editable-b2-edit.webp" alt="功能概念示意圖卡：不用改程式也能自己新增和修改行程。把甜點店的時間從 15:00 改成 11:00 後，行程會自動依時間重新排序；時間軸和地圖站點可以分開編輯，刪除前會再次確認，也可以一次還原成預設值。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<div class="prompt" id="nt-prompt-01" data-no="01"><p class="prompt-ttl">行程內容可編輯</p><div class="prompt-body"><p data-plain="1">請在目前的行程網站加入編輯功能：</p><p data-plain="1">1. 每一天的行程都可以直接在網頁上新增、修改和刪除，不需要重新修改程式碼。
+2. 可以編輯時間、景點名稱、交通方式、停留時間及備註等資料，並依照目前網站已有的欄位設計編輯介面。
+3. 新增或修改行程時間後，自動依照時間重新排序。
+4. 時間軸和地圖站點可以分開編輯，各自依照時間排序。
+5. 如果網站已有地圖、行程進度或出發倒數等功能，請確認編輯後的相關資料也能正確更新。
+6. 刪除資料前需要再次確認，避免誤刪。
+7. 將編輯後的內容儲存在瀏覽器中，重新整理或關閉網站後再次開啟，仍能保留修改結果。
+8. 提供「還原預設行程」的功能，還原前需要再次確認，且不能誤刪其他無關資料。
+9. 編輯介面以手機操作方便為優先，按鈕與輸入欄位不要太小。</p><p data-plain="1">其他功能和版面先不要動。修改完成後，請告訴我改了哪些地方、資料儲存在哪裡，以及有哪些需要注意的限制，並提供幾個測試情境。</p></div></div>
+<h2><span class="no">02</span>旅行不同階段，需要的資訊也不一樣</h2>
+<p>出發前，我比較常看的是倒數、待辦清單和整趟旅行的規劃。</p>
+<p>但真的出去玩時，應該會更常需要知道現在的行程進度、下一站要去哪裡，以及當地的天氣。</p>
+<p>回國後，想看的又會是旅程回顧。</p>
+<p>既然不同階段需要的資訊不一樣，我就想讓網站首頁也能跟著改變。</p>
+<p>除了可以自己調整功能卡片的順序，也能決定哪些功能要放在首頁，哪些收進「更多」，再依照旅行日期自動切換不同的首頁配置。</p>
+<figure class="pj-fig"><img src="note-editable-b3-layout.webp" alt="功能概念示意圖卡：出發前、旅行中、回國後三個階段使用不同的首頁卡片配置，例如出發前放倒數和出發前待辦、旅行中放我在哪和天氣、回國後放旅程回顧；可以拖曳或用上下箭頭調整順序，並依日期自動切換。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<div class="prompt" id="nt-prompt-02" data-no="02"><p class="prompt-ttl">自訂首頁與旅行階段切換</p><div class="prompt-body"><p data-plain="1">請在目前的行程網站加入首頁自訂功能：</p><p data-plain="1">1. 首頁的功能卡片可以透過拖曳或上下箭頭調整顯示順序，手機和電腦都能操作。
+2. 可以自行選擇哪些功能顯示在首頁，其他功能收進「更多」，但不要刪除原有功能。
+3. 將旅行分為「出發前」、「旅行中」、「回國後」三個階段。
+4. 每個階段都可以獨立設定首頁卡片的顯示內容與排列順序。
+5. 根據旅行的開始日期、結束日期及當地時區，自動切換對應的首頁配置。
+6. 提供手動預覽不同階段的功能，方便出發前確認設定，但預覽時不要改變實際旅行日期。</p><p data-plain="1">首頁配置可以參考以下方式：</p><p data-plain="1">- 出發前：倒數、出發前待辦、旅程總覽。
+- 旅行中：我在哪、行程預覽、天氣。
+- 回國後：旅程回顧、旅程總覽。</p><p data-plain="1">以上只是範例，請依照目前網站已有的功能設計，不需要為了符合範例而額外新增功能。</p><p data-plain="1">7. 將每個階段的首頁設定儲存在瀏覽器中，重新開啟網站後仍能保留。
+8. 提供恢復預設配置的功能，還原前需要再次確認。</p><p data-plain="1">請維持原本的網站風格，不要影響其他既有功能，並以手機操作的便利性為優先。</p><p data-plain="1">修改完成後，請告訴我改了哪些地方，並提供測試不同旅行階段的方法。</p></div></div>
+<h2><span class="no">03</span>換個自己喜歡的顏色</h2>
+<p>除了功能之外，我也想把網站設計成自己喜歡的視覺風格。</p>
+<p>所以做了霧灰藍、灰綠和奶茶三種色調（莫蘭迪色調），也加上夜間模式。</p>
+<p>從圖示、按鈕到不同分頁，都盡量維持同一套手繪風格。</p>
+<p>畢竟是自己要用的，一定要看得舒服吧！</p>
+<figure class="pj-fig"><img src="note-editable-b4-theme.webp" alt="功能概念示意圖卡：同一個畫面分別套用霧灰藍、灰綠、奶茶三種色調和夜間模式，圖示、按鈕和分頁維持同一套手繪風格。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<h2><span class="no">04</span>哪些資料需要同步？</h2>
+<p>因為有時候會用電腦規劃行程，有時候則是用手機查看，所以也希望部分資料可以在不同裝置之間同步。</p>
+<p>目前網站是放在 GitHub Pages，並使用 Firebase 處理部分資料的同步。</p>
+<p>在設計時，我希望把需要跨裝置使用的資料，和只需要留在自己裝置上的私人資料分開處理。</p>
+<p>不過這部分會涉及資料庫設定、存取權限和隱私問題，每個網站的情況也不太一樣，所以這次就先不提供可以直接套用的提示詞。</p>
+<p>如果也想嘗試雲端同步，建議先確認資料會儲存在哪裡、誰可以讀取，以及哪些資料不適合上傳。</p>
+<figure class="pj-fig"><img src="note-editable-b5-sync.webp" alt="功能概念示意圖卡：照片、定位和登機證 QR Code 只留在手機；打勾、記帳、編輯內容和首頁排序透過雲端同步，手機和電腦都看得到。網站放在 GitHub Pages，資料用 Firebase 同步，已儲存的資料離線時也能查看，也可以加到手機主畫面。" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+<h2><span class="no">05</span>幾個小提醒</h2>
+<div class="aside"><ul><li>提示詞可以依照自己的網站功能和使用習慣調整。</li><li>建議一次只增加一個功能，確認可以正常使用後再繼續。</li><li>修改前記得保留原本的檔案，改壞了還可以回到上一個版本。</li><li>儲存在瀏覽器中的資料，不一定會跨裝置同步，清除網站資料時也可能消失。</li><li>這些功能目前都還是在出發前的規劃與測試階段，實際旅行時好不好用，就等旅行結束後再來分享！</li></ul></div>
+<p>一開始，我只是想讓旅行行程更好用。</p>
+<p>但做到後來，發現自己更希望多一點彈性，像旅行計畫改變時，這個網站能不能跟著調整。</p>
+<p>從 Excel 到網站，中間經過了很多次修改。哪些事情交給 AI、哪些決定留給自己，以及過程中做過的取捨，之後也會慢慢整理在 Current State 電子報裡。</p>
+<aside class="nt-cta" aria-label="電子報"><p>如果你也喜歡研究 AI、各種工具，或是生活裡的小實驗，我每個月會整理一些最近的觀察與心得，透過電子報分享。</p><p class="nt-cta-go"><a href="#newsletter">認識 Current State 電子報 →</a></p></aside>
+</template>
 <template id="body-note-travel-site-prompts">
 <p>上一篇分享了怎麼用 AI 把 Excel 行程做成網頁，這篇想整理幾個後來慢慢加進去、自己也很喜歡的功能。</p>
 <p>有興趣的人可以先用上一篇的方法做出第一版網頁，再把下面的提示詞一次一個貼給 AI。</p>
@@ -1903,6 +1965,20 @@ tagLeaves(document.getElementById("v-newsletter"),"newsletter");
 
 var CONTENT = [
   {
+    slug: "note-travel-site-editable",
+    type: "note",
+    layout: "note",
+    cat: "方法筆記",
+    title: "我的旅遊網站：可編輯功能與 AI 提示詞",
+    summary: "網站做完後，不想每次修改都再找 AI。分享行程編輯、自訂首頁等功能，以及可以直接複製使用的 AI 提示詞。",
+    tags: ["旅行", "AI 應用", "工具"],
+    status: "public",
+    featured: false,
+    created: "2026-12-02",
+    updated: "2026-12-02",
+    related: ["note-travel-site-steps", "note-travel-site-prompts"]
+  },
+  {
     slug: "note-travel-site-prompts",
     type: "note",
     layout: "note",
@@ -1914,7 +1990,7 @@ var CONTENT = [
     featured: false,
     created: "2026-11-26",
     updated: "2026-11-26",
-    related: ["note-travel-site-steps"]
+    related: ["note-travel-site-steps", "note-travel-site-editable"]
   },
   {
     slug: "note-travel-site-steps",
@@ -1928,7 +2004,7 @@ var CONTENT = [
     featured: false,
     created: "2026-11-26",
     updated: "2026-11-26",
-    related: ["note-travel-site-prompts"]
+    related: ["note-travel-site-prompts", "note-travel-site-editable"]
   },
   {
     slug: "case-gender-equality-hub",
@@ -2288,6 +2364,16 @@ function setupPrompts(root){
     });
   });
 }
+/* 筆記內的頁內跳轉（例如提示詞快速導覽）：捲到目標，不改變網址，所以不會觸發路由 */
+document.addEventListener("click", function(e){
+  var a = e.target.closest && e.target.closest("a[data-jump]"); if(!a || EDITING) return;
+  var t = document.getElementById(a.getAttribute("data-jump")); if(!t) return;
+  e.preventDefault();
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  t.scrollIntoView({behavior: still ? "auto" : "smooth", block: "start"});
+  if(!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+  try{ t.focus({preventScroll: true}); }catch(_){}
+});
 function emptyBox(what){
   return '<p class="empty">目前還沒有公開的' + what + '，整理好之後會放上來。</p>';
 }
