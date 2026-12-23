@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: 編輯式紙本版面。左側窄欄放直書章節名，右側寬欄放內容；分層靠髮絲線，不靠陰影。
    Tokens 與「Current State 品牌設計系統」一致，只在這裡定義一次。 */
 :root{
-  --paper:#F7F3EA; --paper-deep:#E8DFD1; --paper-raised:#FCFAF5;
-  --ink:#3E3A39; --ink-muted:#625C57; --line:#D9CFBF; --line-strong:#8A8279;
-  --sage:#A6B1A1; --mist:#9BAAB0; --flax:#C2B58E;
-  --sage-soft:#DFE4DB; --mist-soft:#DCE3E5; --flax-soft:#EDE6D3;
-  --sage-ink:#526049; --mist-ink:#4E5F66; --flax-ink:#665C3A;
+  --paper:#FAF9F5; --paper-deep:#F0F1EB; --paper-raised:#FFFFFF;
+  --ink:#353C38; --ink-muted:#626A63; --line:#DCDDD5; --line-strong:#666E65;
+  --sage:#A5B5A3; --mist:#A6B9C6; --flax:#E2D2A8;
+  --sage-soft:#E4EAE2; --mist-soft:#E4ECF0; --flax-soft:#F8F1DF;
+  --sage-ink:#526B59; --mist-ink:#506C80; --flax-ink:#806A39;
   --font-serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-sans:"Huninn","jf open 粉圓","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px; --space-7:104px;
   --radius-sm:2px; --radius-md:6px; --radius-pill:999px;
   --measure:36em; --container:1080px; --hairline:1px;
@@ -86,7 +87,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .nl-cta{display:grid;grid-template-columns:1fr auto;gap:var(--space-4);align-items:center;background:var(--paper-raised);border:var(--hairline) solid var(--line);border-radius:var(--radius-md);padding:var(--space-4)}
 .nl-cta h2{font-size:22px;line-height:32px;margin-bottom:var(--space-1)}
 .nl-cta p{font-size:15px;line-height:26px;color:var(--ink-muted)}
-@media (max-width:720px){.nl-cta{grid-template-columns:1fr}}
+@media (max-width:720px){.nl-cta{grid-template-columns:1fr}#v-newsletter .two > div:last-child{order:-1}}
 .prog{font-size:12px;letter-spacing:.1em;color:var(--flax-ink)}
 
 /* section index */
@@ -186,6 +187,10 @@ ol.obj small{display:block;color:var(--ink-muted);font-size:14px}
 .princ div+div{padding-left:var(--space-3);border-left:var(--hairline) solid var(--line)}
 .princ h3{font-size:17px;margin-bottom:var(--space-1)}
 .princ p{font-size:14px;line-height:24px;color:var(--ink-muted)}
+/* 電子報四大欄目：沿用 .princ，擴為四項；標題用品牌核心規範的欄目主色 */
+.princ-4{grid-template-columns:repeat(4,1fr)}
+.princ-4 div:nth-child(1) h3{color:#526049}.princ-4 div:nth-child(2) h3{color:#3F5560}.princ-4 div:nth-child(3) h3{color:#7D503C}.princ-4 div:nth-child(4) h3{color:#6E5A1E}
+@media (min-width:721px) and (max-width:960px){.princ-4{grid-template-columns:repeat(2,1fr)}.princ-4 div:nth-child(3){padding-left:0;border-left:0}.princ-4 div:nth-child(n+3){margin-top:var(--space-3);border-top:var(--hairline) solid var(--line)}}
 
 /* footer */
 footer{background:var(--paper-deep);margin-top:var(--space-6)}
@@ -200,7 +205,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
   .hero svg{max-width:160px}
   .index{grid-template-columns:repeat(2,1fr)}
   .index a,.index a+ a{padding:var(--space-3) var(--space-3) var(--space-3) 0;border-right:0;border-bottom:var(--hairline) solid var(--line)}
-  .cards,.two,.princ,.flow{grid-template-columns:1fr}
+  .cards,.two,.princ,.princ-4,.flow{grid-template-columns:1fr}
   .princ div,.princ div+div{padding:var(--space-3) 0;border-left:0;border-bottom:var(--hairline) solid var(--line)}
   .r{grid-template-columns:1fr;gap:var(--space-1)}
   .rtags{justify-content:flex-start}
@@ -312,7 +317,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .sysov + .zidx{margin-top:var(--space-5)}
 /* 引言 */
 .pull{margin:var(--space-4) 0 var(--space-5);padding:var(--space-4) 0;border-top:var(--hairline) solid var(--ink);border-bottom:var(--hairline) solid var(--line);max-width:var(--measure)}
-.pull p{font-family:var(--font-serif);font-size:22px;line-height:40px;font-weight:500;letter-spacing:.04em}
+.pull p{font-family:var(--font-sans);font-size:22px;line-height:40px;font-weight:500;letter-spacing:.04em}
 .pull cite{display:block;margin-top:var(--space-2);font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--ink-muted);text-align:right}
 @media (max-width:720px){
   .ed .sec{grid-template-columns:1fr;gap:var(--space-3);padding:var(--space-5) 0}
@@ -362,7 +367,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .pj .pstats small{font-size:14px;font-weight:500;color:var(--ink-muted);margin-left:4px}
 .pj .day0{margin:var(--space-4) 0 0;max-width:var(--measure);padding:var(--space-3) var(--space-4);border-left:2px solid var(--sage);background:var(--sage-soft);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .pj .day0 .label{color:var(--sage-ink);margin-bottom:4px}
-.pj .day0 p:last-child{font-family:var(--font-serif);font-size:18px;line-height:34px}
+.pj .day0 p:last-child{font-family:var(--font-sans);font-size:18px;line-height:34px}
 .pj .habits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
 .pj .habits li{background:var(--paper-raised);border:var(--hairline) solid var(--line);border-radius:var(--radius-md);padding:var(--space-3);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;gap:4px var(--space-2)}
 .pj .hb-no{font-family:var(--font-serif);font-size:15px;color:var(--line-strong)}
@@ -563,7 +568,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .pj .dt-ui .f-chk path{fill:none;stroke:var(--flax-ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .pj .dt-col b{font-family:var(--font-serif);font-weight:600;font-size:17px;line-height:28px}
 .pj .dt-sub{font-size:14px;line-height:24px;color:var(--ink-muted)}
-.pj .dt-q{margin-top:auto;padding-top:var(--space-2);border-top:var(--hairline) dashed var(--line-strong);font-family:var(--font-serif);font-size:15px;line-height:26px}
+.pj .dt-q{margin-top:auto;padding-top:var(--space-2);border-top:var(--hairline) dashed var(--line-strong);font-family:var(--font-sans);font-size:15px;line-height:26px}
 .pj .dt-q .label{display:block;font-family:var(--font-sans);font-size:11px}
 .pj .dt-arrow{position:relative;margin:0}
 .pj .dt-arrow::before{content:"";position:absolute;top:50%;left:10px;right:12px;border-top:var(--hairline) solid var(--line-strong)}
@@ -627,7 +632,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .pj .q-tag{font-size:13px;line-height:22px;letter-spacing:.08em;color:var(--c-ink);font-weight:500}
 .pj .q-tag b{font-family:var(--font-serif);font-size:17px;margin-right:4px;padding:0 8px;border-radius:var(--radius-sm);background:var(--c-soft)}
 .pj .q-tag span{font-size:11px;letter-spacing:.14em;margin-left:2px}
-.pj .q-txt{font-family:var(--font-serif);font-size:17px;line-height:30px;margin-top:4px}
+.pj .q-txt{font-family:var(--font-sans);font-size:17px;line-height:30px;margin-top:4px}
 .pj .fn{list-style:none;margin:var(--space-3) 0 0;padding:0;border-top:var(--hairline) solid var(--ink)}
 .pj .fn li{display:grid;grid-template-columns:44px 11em minmax(0,1fr);column-gap:var(--space-3);padding:var(--space-3) 0;border-bottom:var(--hairline) solid var(--line)}
 .pj .fn-no{font-family:var(--font-serif);font-size:22px;line-height:28px;color:var(--line-strong)}
@@ -658,7 +663,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .pj .ac-tg .label{font-size:11px;padding:0 8px;border:var(--hairline) dashed var(--line-strong);border-radius:var(--radius-sm)}
 .pj .acts-note{margin-top:var(--space-2);font-size:13px;line-height:22px;color:var(--ink-muted)}
 .pj .refl{max-width:var(--measure);display:flex;flex-direction:column;gap:var(--space-2);padding-left:var(--space-4);border-left:var(--hairline) solid var(--line-strong)}
-.pj .refl p:not(.label){font-family:var(--font-serif);font-size:17px;line-height:32px}
+.pj .refl p:not(.label){font-family:var(--font-sans);font-size:17px;line-height:32px}
 .pj .refl .rf-tag{margin-top:var(--space-3)}
 .pj .refl .rf-tag:first-child{margin-top:0}
 @media (max-width:720px){
@@ -711,8 +716,8 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 .nt .nt-head h1{font-size:clamp(26px,3.8vw,34px);line-height:1.5;letter-spacing:.04em;font-weight:600}
 .nt .nt-head h1 .t-main{display:block}
 .nt .nt-head h1 .t-sub{display:block;font-weight:500}
-.nt-dek{font-family:var(--font-serif);font-size:18px;line-height:34px;color:var(--ink-muted);white-space:pre-line}
-.nt-body{display:flex;flex-direction:column;gap:20px;font-family:var(--font-serif);font-size:17px;line-height:2;letter-spacing:.03em}
+.nt-dek{font-family:var(--font-sans);font-size:18px;line-height:34px;color:var(--ink-muted);white-space:pre-line}
+.nt-body{display:flex;flex-direction:column;gap:20px;font-family:var(--font-sans);font-size:17px;line-height:2;letter-spacing:.03em}
 .nt-body h2{font-size:21px;line-height:34px;margin-top:var(--space-5);padding-top:var(--space-3);border-top:var(--hairline) solid var(--line)}
 .nt-body h2 .no{display:block;font-family:var(--font-sans);font-size:12px;line-height:18px;font-weight:500;letter-spacing:.16em;color:var(--ink-muted);margin-bottom:4px}
 .nt-body ol.nt-steps{list-style:none;margin:0;padding:0;counter-reset:st;display:flex;flex-direction:column}
@@ -820,7 +825,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
         <div>
           <p class="label">一位小學老師的生活實驗筆記</p>
           <h1 class="hero-slogan" style="margin-top:12px">在生活裡持續嘗試，<br>把過程整理成自己的方法。</h1>
-          <p class="lede">關於系統、心理學，以及生活裡那些還在進行的實驗。</p>
+          <p class="lede">記錄教學、AI 工具、心理學與日常生活。</p>
         </div>
         <svg viewBox="0 0 220 240" aria-hidden="true">
           <rect class="ill-fill" x="24" y="40" width="120" height="152" rx="2"/>
@@ -835,10 +840,9 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
       <section class="block" aria-labelledby="h-hello">
         <div class="head"><h2 id="h-hello">嗨，我是 Potter。</h2></div>
         <div class="prose">
-          <p>一位喜歡觀察、整理，也喜歡嘗試新方法的小學老師。</p>
-          <p>平常除了教學和行政工作，也喜歡研究 Notion、AI 和各種工具，想讓工作與生活變得更有條理。</p>
-          <p>在研究工具的過程中，我也開始對人在面對問題時的想法與行為產生興趣。</p>
-          <p>這裡記錄我做過的作品、正在進行的專案，以及過程中的一些觀察與思考。</p>
+          <p>我是一名小學老師，平常除了教學和行政工作，也有不少自己想學習和嘗試的事情。</p>
+          <p>我很喜歡研究各種工具，像是用 Notion 整理工作，或是用 AI 做一些自己想用的東西。除此之外，我也對心理學、犯罪學有很多興趣。</p>
+          <p>我習慣把學到的東西和自己的想法記下來，只是這些內容原本都散落在不同的地方，所以決定做一個網站，把它們慢慢整理在一起。</p>
         </div>
         <p style="margin-top:var(--space-4)"><a href="#about" class="back">關於我 →</a></p>
       </section>
@@ -846,10 +850,10 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
       <section class="block" aria-labelledby="h-index">
         <div class="head"><h2 id="h-index">這裡有什麼</h2></div>
         <nav class="index" aria-labelledby="h-index">
-          <a href="#works"><span class="label">01</span><b>作品</b><span class="idx-desc">一些已經完成的教學設計、工具與其他創作成果。</span><span id="n-work"></span></a>
-          <a href="#projects"><span class="label">02</span><b>專案</b><span class="idx-desc">正在進行或已經完成的計畫，包含過程中的嘗試、調整與收穫。</span><span id="n-project"></span></a>
-          <a href="#notes"><span class="label">03</span><b>筆記</b><span class="idx-desc">最近學到的知識、讀到的觀點，以及生活裡的觀察與思考。</span><span id="n-note"></span></a>
-          <a href="#archive"><span class="label">04</span><b>素材庫</b><span class="idx-desc">平常用得到的工具、範本與資源，也分享自己整理的內容。</span><span id="n-all"></span></a>
+          <a href="#works"><span class="label">01</span><b>作品</b><span class="idx-desc">做過的教材、網站與各種小工具。</span><span id="n-work"></span></a>
+          <a href="#projects"><span class="label">02</span><b>專案</b><span class="idx-desc">正在進行或已經完成的計畫與紀錄。</span><span id="n-project"></span></a>
+          <a href="#notes"><span class="label">03</span><b>筆記</b><span class="idx-desc">關於閱讀、學習與日常生活的想法。</span><span id="n-note"></span></a>
+          <a href="#archive"><span class="label">04</span><b>素材庫</b><span class="idx-desc">自己整理的範本、工具與實用資源。</span><span id="n-all"></span></a>
         </nav>
       </section>
 
@@ -863,7 +867,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
           <div>
             <p class="label">Current State｜整合進行式</p>
             <h2 id="h-nl-cta" style="margin-top:4px">每月一封的生活實驗筆記</h2>
-            <p>一個最近的實驗、一點過程中的觀察，以及一個可以實際試試看的方法。</p>
+            <p>每個月分享最近在做的事、過程中的一些發現，以及自己試過、覺得有用的方法。</p>
           </div>
           <a class="btn-main" href="#newsletter">訂閱電子報 →</a>
         </div>
@@ -883,32 +887,27 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
         <p class="lead" style="margin-top:var(--space-3);color:var(--ink-muted)">用系統整理生活，用心理解人。</p>
         <div class="two" style="margin-top:var(--space-5)">
           <div class="prose">
-            <p>平常我喜歡研究 Notion、AI 和各種工具，也對心理學，以及人的想法與行為很感興趣。</p>
-            <p>在工作和生活中，常常會遇到一些想改善的事情。有時候是覺得某個流程不太順手，有時候是讀到一個新的觀點，想知道實際運用起來會是什麼樣子。</p>
-            <p>於是，我會試著換個方法，看看結果有沒有不同。</p>
-            <p>當然，不是每次嘗試都有效。有些方法確實解決了問題，有些則是在實際使用後，才發現還有需要調整的地方。</p>
-            <p>我想把這些經驗記錄下來，除了整理自己的想法，也希望能分享一些對別人有幫助的觀察與方法。</p>
-            <p>這裡是 Current State，記錄那些還在進行中的事。</p>
+            <p>除了在網站上記錄自己的作品和學習經歷，我也想透過電子報，寫下一些平常比較少有機會好好整理的想法。</p>
+            <p>每個月會選一件最近做過的事，或是一個自己感興趣的主題，和大家分享過程中的經驗、發現以及一些可以參考的方法。</p>
           </div>
           <div>
             <div class="nl-box">
               <h2>訂閱電子報</h2>
-              <p>每月一封，免費訂閱。<br>創刊號預計於 2026.12.24 寄出。</p>
-              <p>分享最近的實驗、過程中的觀察，以及一些可以實際試試看的方法。</p>
+              <p>每月一封，免費訂閱。</p>
               <div class="nl-embed" id="nl-embed"></div>
-              <p class="nl-note">送出後，請到信箱點選確認信，才算完成訂閱。</p>
+              <p class="nl-note">填寫電子郵件後，請到信箱點擊確認連結，即可完成訂閱。</p>
             </div>
           </div>
         </div>
       </section>
       <section class="block" aria-labelledby="h-nl-expect">
         <div class="head"><h2 id="h-nl-expect">這份電子報會分享什麼？</h2></div>
-        <div class="princ">
-          <div><h3>01｜一個最近的實驗</h3><p>可能是最近使用的 AI 工具、一套工作流程，或是生活裡想嘗試的新方法。</p></div>
-          <div><h3>02｜一點過程中的觀察</h3><p>記錄實際使用後的發現、遇到的問題，以及一些讓我重新思考的地方。</p></div>
-          <div><h3>03｜一個可以試試看的方法</h3><p>從自己的經驗中，整理出一些具體的做法。如果你剛好遇到類似的問題，也許可以拿來試試看。</p></div>
+        <div class="princ princ-4">
+          <div><h3>01｜結構實驗室</h3><p>數位工具、AI 應用與工作流程。</p></div>
+          <div><h3>02｜心理學小抽屜</h3><p>關於人的想法、情緒與行為。</p></div>
+          <div><h3>03｜系統的溫度</h3><p>工具與制度背後的人，以及它們與生活的關係。</p></div>
+          <div><h3>04｜老師的觀察筆記</h3><p>教學現場的經驗、觀察與反思。</p></div>
         </div>
-        <p style="margin-top:var(--space-4);color:var(--ink-muted);max-width:var(--measure)">不一定每次都有完整的答案，有些方法也可能試了才發現不適合。但我覺得，這些嘗試和調整的過程，本身就很值得記錄。</p>
       </section>
       <section class="block" aria-labelledby="h-nl-list">
         <div class="head"><h2 id="h-nl-list">往期電子報</h2><span class="count" id="nl-count"></span></div>
@@ -924,53 +923,44 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
     <div class="side"><p class="vlabel">關於</p></div>
     <div class="main">
       <section class="block">
-        <h1 style="font-size:32px;line-height:44px;margin-bottom:var(--space-4)">嗨，我是 Potter L。</h1>
+        <h1 style="font-size:32px;line-height:44px">Potter L</h1>
+        <p class="lead" style="margin-top:var(--space-1);margin-bottom:var(--space-4);color:var(--ink-muted)">一位小學老師的生活實驗筆記</p>
         <div class="prose">
-          <p class="lead">我一直滿喜歡觀察事情背後的原因，也習慣在遇到問題時，先把事情拆開來思考，再試著找出適合自己的方法。</p>
-          <p>不管是工作上的流程、教學設計，還是生活裡的小事，我常常會想：<br>有沒有其他做法？如果換個方式，結果會不會不一樣？</p>
+          <p>我喜歡學習新的東西，尤其遇到自己感興趣的主題時，常常會想再多了解一點。</p>
+          <p>有時候是工作上遇到的問題，有時候是生活中意想不到的嘗試。</p>
+          <p>遇到問題時，我習慣先把事情拆開來思考，觀察背後的原因，再找出適合的解決方法。</p>
+          <p>也因此，我常常問自己：有沒有其他做法？如果換個方式，結果會不會不一樣？</p>
         </div>
       </section>
       <section class="block" aria-labelledby="h-think">
-        <div class="head"><h2 id="h-think">從整理事情，到理解人</h2></div>
+        <div class="head"><h2 id="h-think">我感興趣的事</h2></div>
         <div class="prose">
-          <p>一開始接觸 Notion、AI 和各種工具，是希望減少重複性的工作，讓生活更有條理。慢慢地，我感興趣的不只是工具能做到什麼，而是怎麼把它們用在實際遇到的問題上：可能是一套工作流程、一份教材，或是生活裡某個不太順手的習慣。</p>
-          <p>不過，有些事情即使有了方法，還是不一定能順利執行。這也讓我對心理學，以及人的想法、情緒和行為產生更多興趣。<br>現在的我，還在學習怎麼把這些不同領域的知識慢慢整合起來。</p>
+          <p>除了教育，我也對心理學、犯罪學很感興趣，喜歡了解人的想法、情緒與行為。平常也會研究 Notion、AI 和各種數位工具，最近則開始想多認識程式設計這個領域。</p>
+          <p>工作以外的時間，我喜歡旅行、打羽球、閱讀，也喜歡看棒球比賽。最近開始重新拾起相機，想多記錄一些生活中自己喜歡的畫面。</p>
         </div>
       </section>
       <section class="block" aria-labelledby="h-journey">
         <div class="head"><h2 id="h-journey">一路走來</h2></div>
         <div class="two">
           <div class="prose">
-            <p>我的經驗大多從教育開始。教學讓我接觸課程設計與不同的學習需求，行政工作則讓我看見更多溝通、協調與組織運作的問題。</p>
-            <p>研究所期間，我以組織溝通、組織文化與留任意願作為研究主題，也開始從不同角度理解制度、工作環境與人的關係。這段經驗讓我更注意制度、溝通方式與工作環境之間的關係，也讓我相信：想讓人願意改變，營造支持的氣氛往往比規定更有用。</p>
-            <p>這幾年，我也陸續接觸 AI、雙語教學、SEL 社會情緒學習和不同的數位工具。它們看起來不一定相關，但都是從實際遇到的問題開始，再慢慢延伸出新的興趣。</p>
+            <p>我的專業背景主要來自教育，研究所期間則以組織溝通與工作環境為研究主題。</p>
+            <p>工作之餘，也陸續接觸了雙語教學、SEL 社會情緒學習及 AI 相關的課程與應用。</p>
           </div>
           <dl class="dl">
-            <dt>目前的工作</dt><dd>國小教師（自然科／行政）</dd>
-            <dt>學歷</dt><dd>國立中山大學 教育研究所 碩士</dd>
+            <dt>工作</dt><dd>國小教師（自然科／行政）</dd>
+            <dt>學歷</dt><dd>教育研究所碩士</dd>
             <dt>專業認證</dt><dd>Gemini Certified Educator<br>Apple Teacher<br>Google AI Essentials</dd>
-            <dt>學習與培訓</dt><dd>教育部中小學雙語教學學分班<br>社會情緒學習（SEL）教師專業培訓</dd>
-            <dt>交流</dt><dd>2026 青年百億海外圓夢基金計畫 海外翱翔組</dd>
+            <dt>學習經歷</dt><dd>教育部中小學雙語教學學分班<br>社會情緒學習（SEL）教師專業培訓</dd>
+            <dt>交流與計畫</dt><dd>2026 青年百億海外圓夢基金計畫 海外翱翔組</dd>
           </dl>
         </div>
       </section>
-      <section class="block" aria-labelledby="h-pr">
-        <div class="head"><h2 id="h-pr">我在意的三件事</h2></div>
-        <div class="princ">
-          <div><h3>01｜把事情整理清楚</h3><p>我喜歡把複雜的事情拆開來思考，找到問題所在，再試著建立適合自己的做法。</p></div>
-          <div><h3>02｜理解事情背後的人</h3><p>除了事情怎麼完成，我也會好奇為什麼每個人的想法和反應不一樣，以及這些差異會帶來什麼影響。</p></div>
-          <div><h3>03｜從嘗試中慢慢調整</h3><p>我認為不用每件事都需要一次做到最好。<br>先試試看、觀察結果，再慢慢修改，反而比較容易找到適合自己的方式。</p></div>
-        </div>
-      </section>
       <section class="block" aria-labelledby="h-why">
-        <div class="head"><h2 id="h-why">為什麼開始 Current State？</h2></div>
+        <div class="head"><h2 id="h-why">關於 Current State</h2></div>
         <div class="prose">
-          <p>我習慣把想法和經驗記下來，只是這些內容常常散落在不同的工具和地方。</p>
-          <p>後來我想，如果能把它們整理在同一個地方，除了方便自己回顧，也許也能分享給有相似興趣的人。</p>
-          <p>於是在 2026 年，我開始建立 Current State｜整合進行式。</p>
-          <p>這裡不會只有教學，也不會只談 AI 或心理學。<br>我想記錄的是自己怎麼觀察、學習、嘗試，以及過程中慢慢整理出來的方法。</p>
-          <p class="slogan" style="margin-top:var(--space-2)">在生活裡持續嘗試，把過程整理成自己的方法。</p>
-          <p>這就是我想持續做的事。</p>
+          <p>Current State 是我在 2026 年開始建立的個人網站，除了整理自己的作品和學習紀錄，也想把平常做過的一些事情寫下來。</p>
+          <p>之所以取名為「整合進行式」，是因為這些內容都還在慢慢累積，有些想法也可能隨著時間和經驗而改變，一切都還在進行當中。</p>
+          <p>希望未來回頭看的時候，還能記得當時做了什麼、在想什麼。如果剛好有人也對這些事情感興趣，那就更好了。</p>
         </div>
         <p style="margin-top:var(--space-4);display:flex;gap:var(--space-4);flex-wrap:wrap"><a href="#works" class="back">看看作品 →</a><a href="#newsletter" class="back">訂閱電子報 →</a></p>
       </section>
@@ -1906,7 +1896,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
    下方程式會再過濾一次非公開狀態，作為第二道防線。
 ---------------------------------------------------------------- */
 /* ===== 網站編輯：你修改過的文字存在這裡（由編輯模式自動寫入，請勿手動修改） ===== */
-var EDITS = /*EDITS_START*/{"about:6@after": ["\u003cspan>現在的我，還在學習怎麼把這些不同領域的知識慢慢整合起來。\u003c/span>"], "about:6": "不過，有些事情即使有了方法，還是不一定能順利執行。這也讓我對心理學，以及人的想法、情緒和行為產生更多興趣。\u003cbr>", "home:12": "我的生活實驗筆記", "newsletter:4": "平常我喜歡研究 Notion、AI 和各種工具，也對心理學及人的想法與行為很感興趣。", "newsletter:6": "這時候，我通常會嘗試其他方法，看看結果會不會不一樣。", "newsletter:7": "當然，不是每次都有效。有些方法確實解決了問題，有些則是在實際使用後，才發現還有需要調整的地方。", "newsletter:21": "不一定每次都有完整的答案，有些方法也可能試了才發現不適合。\u003cbr>但我覺得，這些嘗試和調整的過程，本身就很值得記錄。"}/*EDITS_END*/;
+var EDITS = /*EDITS_START*/{}/*EDITS_END*/;
 var PENDING = {};
 var EDITING = false;
 var ALLOWED = {STRONG:1,B:1,EM:1,I:1,BR:1,SMALL:1,SPAN:1};
@@ -2439,7 +2429,7 @@ function renderNewsletter(){
   var items = PUBLIC.filter(function(c){ return c.type === "letter"; });
   document.getElementById("nl-count").textContent = items.length ? items.length + " 期" : "";
   document.getElementById("nl-cards").innerHTML = items.length ? items.map(card).join("") :
-    '<p class="empty">第一期電子報正在準備中，預計於 2026 年 12 月寄出。<br>訂閱後，第一期發刊時就能收到最新內容。</p>';
+    '<p class="empty">創刊號〈為什麼是Current State？〉已於 2026 年 12 月 24 日寄出。<br>現在訂閱，會從下一期開始收到。</p>';
 }
 
 /* archive */
