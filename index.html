@@ -802,6 +802,35 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 #arc-rows .chip{white-space:nowrap}
 @media (min-width:721px){#arc-rows .r{grid-template-columns:96px 84px 1fr auto}}
 .ed .ed-head h1 .ph{word-break:keep-all;overflow-wrap:anywhere}
+/* ── 期中考學習反思單：只作用在這一頁（.mt-*） ── */
+.mt-nb{white-space:nowrap}
+.mt-step{display:inline-block;margin-right:20px}
+.mt-find .keyf-grid{grid-template-rows:auto auto auto}
+.mt-find .keyf-grid > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:var(--space-2)}
+.mt-find .keyf-txt{text-wrap:pretty}
+.mt-find .keyf-note{margin-top:0;padding-top:0;border-top:0}
+.mt-item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--space-5);align-items:start;padding:var(--space-4) 0 var(--space-5);border-top:var(--hairline) solid var(--line)}
+.mt-find h2 + .mt-item{border-top:0;padding-top:0}
+.mt-find .subhead.turn{margin-bottom:var(--space-2)}
+.mt-item .two td{height:44px}
+.mt-item h3{grid-column:1/-1;margin:0 0 var(--space-3);font-size:19px;line-height:30px;text-wrap:balance}
+.mt-item h3 .num{margin-right:12px;font-weight:500;color:var(--sage-ink)}
+.mt-wide{grid-template-columns:minmax(0,1fr)}
+.mt-read{max-width:var(--measure);font-size:15px;line-height:28px}
+.mt-wide .mt-read{max-width:var(--measure)}
+.mt-item .two{gap:var(--space-5);margin-bottom:var(--space-3)}
+.mt-item table{width:100%;table-layout:fixed;font-size:14px}
+.mt-item th{padding:0 0 8px;font-size:12px;border-bottom:0}
+.mt-item td{padding:7px 0;border-bottom:0;line-height:24px}
+.mt-item th:first-child,.mt-item td:first-child{width:54%;padding-right:12px}
+.mt-item td:last-child{font-variant-numeric:tabular-nums}
+.mt-bar{position:relative}
+.mt-bar::after{content:"";display:block;height:4px;margin-top:2px;border-radius:2px;background:linear-gradient(var(--sage-ink),var(--sage-ink)) 0/calc(var(--v)*1%) 100% no-repeat var(--sage-soft)}
+@media (max-width:960px){.mt-item{grid-template-columns:minmax(0,1fr);row-gap:var(--space-3)}.mt-item h3{margin-bottom:0}.mt-item .two{grid-template-columns:minmax(0,1fr);gap:var(--space-3);margin-bottom:0}
+  .mt-find .keyf-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mt-find .keyf-grid > div{display:flex;grid-row:auto;padding:var(--space-3) 0;border-left:0;border-top:var(--hairline) solid var(--line)}.mt-find .keyf-grid > div:first-child{padding-top:0;border-top:0}}
+@media (max-width:720px){
+  .mt-step{display:block;margin-right:0}
+}
 /* ── 旅遊網站作品內頁 ── */
 .tv-nb{white-space:nowrap}
 .tv-fig{margin:var(--space-5) 0 0;padding-top:var(--space-3);border-top:var(--hairline) solid var(--ink)}
@@ -1585,11 +1614,11 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
 
   <div class="sec"><p class="label chap"><span class="no">02</span><span class="en">DESIGN</span><span class="zh">我怎麼設計？</span></p><div>
     <h2>從考前準備到考後反思</h2>
-    <ol class="tl">
-      <li><span class="tl-when">考前一週</span><span class="tl-what">① 設定目標　② 寫下自己有多少把握　③ 從五種讀書方法中選擇要做的</span></li>
+    <ol class="tl mt-tl">
+      <li><span class="tl-when">考前一週</span><span class="tl-what"><span class="mt-step">① 設定目標</span><span class="mt-step">② 寫下自己有多少把握</span><span class="mt-step">③ 從五種讀書方法中選擇要做的</span></span></li>
       <li><span class="tl-when">考前一天</span><span class="tl-what">回頭勾選每個方法：完成、部分完成，還是尚未完成</span></li>
-      <li><span class="tl-when">考後</span><span class="tl-what">③ 考後心情和原因　④ 哪些方法真的有幫助　⑤ 錯題偵探：替每一題錯誤分類　⑥ 肯定自己　⑦ 下次要怎麼做</span></li>
-      <li class="end"><span class="tl-when">最後</span><span class="tl-what">成長承諾：「因為我想要＿＿，所以我會在＿＿（時間）做到＿＿。」</span></li>
+      <li><span class="tl-when">考後</span><span class="tl-what"><span class="mt-step">④ 考後心情和原因</span><span class="mt-step">⑤ 哪些方法真的有幫助</span><span class="mt-step">⑥ 錯題偵探：替每一題錯誤分類</span><span class="mt-step">⑦ 肯定自己</span><span class="mt-step">⑧ 下次要怎麼做</span></span></li>
+      <li class="end"><span class="tl-when">最後</span><span class="tl-what">成長承諾：<span class="mt-nb">「因為我想要＿＿，</span><span class="mt-nb">所以我會在＿＿（時間）</span><span class="mt-nb">做到＿＿。」</span></span></li>
     </ol>
     <div class="prose" style="margin-top:var(--space-3)">
       <p>錯題偵探把錯誤分成五類：A 題目沒看清楚、B 觀念還不熟悉、C 不知道怎麼應用、D 時間安排不當、E 粗心失誤。我希望孩子不要只說「我粗心」，而是真的去想錯在哪裡。</p>
@@ -1601,13 +1630,13 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
     <h2>除了反思單，我還準備了這些東西</h2>
     <div class="flow">
       <div><span class="label">考前</span><b>作戰卡</b>把每個孩子自己選的目標和方法印成一張小卡帶回家，每做完一項就打勾。</div>
-      <div><span class="label">考後</span><b>錯題提示條</b>每個孩子一張，寫出他錯了哪幾題、最需要加強的主題，以及「對照考卷，在每一題旁邊寫下 A～E」的步驟。孩子不用自己翻找，也比較不會全部都勾粗心。</div>
+      <div><span class="label">考後</span><b>錯題提示條</b>每個孩子一張，寫出他錯了哪幾題、最需要加強的主題，以及「對照考卷，在每一題旁邊寫下 <span class="mt-nb">A～E</span>」的步驟。孩子不用自己翻找，也比較不會全部都勾粗心。</div>
       <div><span class="label">整理</span><b>試算表</b>紙本回答登錄後會自動檢查漏填、計算全班統計，也會和期中考成績對照。個別資料只有我看得到。</div>
       <div><span class="label">回饋</span><b>給全班看的簡報</b>只放全班的平均和比例，長條圖從 0 開始，只有一兩個人的選項不顯示，避免孩子猜出是誰。</div>
     </div>
   </div></div>
 
-  <div class="sec" data-findings>
+  <div class="sec mt-find">
     <p class="label chap"><span class="no">04</span><span class="en">FINDINGS</span><span class="zh">做完之後的觀察</span></p><div>
     <aside class="keyf" aria-label="關鍵發現">
       <p class="label">KEY FINDINGS ─ 關鍵發現</p>
@@ -1620,41 +1649,36 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
     </aside>
     <p class="subhead">實際結果</p>
     <h2>我從全班的回答看到什麼</h2>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-bottom:var(--space-3)">以下都是全班的匿名統計。這只是一個班的結果，人數不多，所以我只把結果當作趨勢來看，不當作因果。</p>
-
-    <h3 style="font-size:17px;margin:var(--space-3) 0 var(--space-2)">1. 把策略做完的孩子，大多覺得自己達成了目標</h3>
+    <section class="mt-item"><h3><span class="num">01</span>把策略做完的孩子，大多覺得自己達成了目標</h3>
     <div class="tbl"><table>
       <thead><tr><th>考前一天的完成情形</th><th>自評「達成目標」</th></tr></thead>
       <tbody>
-        <tr><td>兩個方法都完成</td><td>92%</td></tr>
-        <tr><td>有部分完成</td><td>43%</td></tr>
+        <tr><td>兩個方法都完成</td><td class="mt-bar" style="--v:92">92%</td></tr>
+        <tr><td>有部分完成</td><td class="mt-bar" style="--v:43">43%</td></tr>
       </tbody>
     </table></div>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-top:var(--space-2);font-size:15px">這是所有比對裡差距最大的一項。不過兩組和平時考相比都有進步，所以我跟孩子說的是：有行動就會進步，把方法做完，更容易達到自己訂的目標。</p>
-
-    <h3 style="font-size:17px;margin:var(--space-4) 0 var(--space-2)">2. 孩子對自己的預估其實很準</h3>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-top:var(--space-2);font-size:15px">考前勾「很有把握」的孩子，期中考成績確實比勾「普通」的孩子高；少數勾「有點擔心」的孩子，分數也確實比較低。多數孩子對自己準備得好不好，心裡是有數的。</p>
-
-    <h3 style="font-size:17px;margin:var(--space-4) 0 var(--space-2)">3. 最常做完的方法，不一定最有幫助</h3>
+    <p class="mt-read">這是所有比對裡差距最大的一項。不過兩組和平時考相比都有進步，所以我跟孩子說的是：有行動就會進步，把方法做完，更容易達到自己訂的目標。</p></section>
+    <section class="mt-item mt-wide"><h3><span class="num">02</span>孩子對自己的預估其實很準</h3>
+    <p class="mt-read">考前勾「很有把握」的孩子，期中考成績確實比勾「普通」的孩子高；少數勾「有點擔心」的孩子，分數也確實比較低。多數孩子對自己準備得好不好，心裡是有數的。</p></section>
+    <section class="mt-item"><h3><span class="num">03</span>最常做完的方法，不一定最有幫助</h3>
     <div class="tbl"><table>
       <thead><tr><th>讀書方法</th><th>考後覺得有幫助</th></tr></thead>
       <tbody>
-        <tr><td>複習課本、習作和筆記</td><td>75%</td></tr>
-        <tr><td>分次複習</td><td>57%</td></tr>
-        <tr><td>整理易錯重點</td><td>42%</td></tr>
-        <tr><td>練習題目、弄懂錯因</td><td>25%</td></tr>
+        <tr><td>複習課本、習作和筆記</td><td class="mt-bar" style="--v:75">75%</td></tr>
+        <tr><td>分次複習</td><td class="mt-bar" style="--v:57">57%</td></tr>
+        <tr><td>整理易錯重點</td><td class="mt-bar" style="--v:42">42%</td></tr>
+        <tr><td>練習題目、弄懂錯因</td><td class="mt-bar" style="--v:25">25%</td></tr>
       </tbody>
     </table></div>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-top:var(--space-2);font-size:15px">「整理易錯重點」的完成率最高，有九成的人做完，但只有四成覺得有幫助。我猜孩子可能只是把重點抄一遍，沒有真的弄懂，這是我下次要教的地方。</p>
-
-    <h3 style="font-size:17px;margin:var(--space-4) 0 var(--space-2)">4. 孩子覺得自己粗心，成績卻顯示觀念還不熟</h3>
+    <p class="mt-read">「整理易錯重點」的完成率最高，有九成的人做完，但只有四成覺得有幫助。我猜孩子可能只是把重點抄一遍，沒有真的弄懂，這是我下次要教的地方。</p></section>
+    <section class="mt-item mt-wide"><h3><span class="num">04</span>孩子覺得自己粗心，成績卻顯示觀念還不熟</h3>
     <div class="two">
       <div class="tbl"><table>
         <thead><tr><th>孩子自己的分類</th><th>比例</th></tr></thead>
         <tbody>
-          <tr><td>E 粗心失誤</td><td>65%</td></tr>
-          <tr><td>A 題目沒看清楚</td><td>60%</td></tr>
-          <tr><td>C 不知道怎麼應用</td><td>25%</td></tr>
+          <tr><td>E 粗心失誤</td><td class="mt-bar" style="--v:65">65%</td></tr>
+          <tr><td>A 題目沒看清楚</td><td class="mt-bar" style="--v:60">60%</td></tr>
+          <tr><td>C 不知道怎麼應用</td><td class="mt-bar" style="--v:25">25%</td></tr>
           <tr><td>B 觀念還不熟悉</td><td>少數</td></tr>
         </tbody>
       </table></div>
@@ -1668,22 +1692,19 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
         </tbody>
       </table></div>
     </div>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-top:var(--space-2);font-size:15px">這是最讓我意外的結果。全班失分最多的是「地震」，不少孩子最弱的主題都是它，明顯是觀念上的問題，但只有少數孩子認為自己是觀念不熟。孩子下次想做的事，也集中在「寫完再檢查」和「仔細讀題」。</p>
-
-    <h3 style="font-size:17px;margin:var(--space-4) 0 var(--space-2)">5. 越需要思考的題目，寫的人越少</h3>
+    <p class="mt-read">這是最讓我意外的結果。全班失分最多的是「地震」，不少孩子最弱的主題都是它，明顯是觀念上的問題，但只有少數孩子認為自己是觀念不熟。孩子下次想做的事，也集中在「寫完再檢查」和「仔細讀題」。</p></section>
+    <section class="mt-item"><h3><span class="num">05</span>越需要思考的題目，寫的人越少</h3>
     <div class="tbl"><table>
       <thead><tr><th>文字題</th><th>有寫的比例</th></tr></thead>
       <tbody>
-        <tr><td>成長承諾</td><td>86～90%</td></tr>
-        <tr><td>最想弄懂第幾題</td><td>71%</td></tr>
-        <tr><td>方法為什麼有效</td><td>57%</td></tr>
-        <tr><td>錯題的正確想法</td><td>43%</td></tr>
+        <tr><td>成長承諾</td><td class="mt-bar" style="--v:86">86～90%</td></tr>
+        <tr><td>最想弄懂第幾題</td><td class="mt-bar" style="--v:71">71%</td></tr>
+        <tr><td>方法為什麼有效</td><td class="mt-bar" style="--v:57">57%</td></tr>
+        <tr><td>錯題的正確想法</td><td class="mt-bar" style="--v:43">43%</td></tr>
       </tbody>
     </table></div>
-    <p style="color:var(--ink-muted);max-width:var(--measure);margin-top:var(--space-2);font-size:15px">寫承諾對孩子來說不難，但要回頭查考卷、寫出正確的觀念，對四年級來說就比較吃力。另外，覺得「沒達到預期」的孩子，成績其實也不差，他們的失望多半來自對自己的高要求。</p>
-  
+    <p class="mt-read">寫承諾對孩子來說不難，但要回頭查考卷、寫出正確的觀念，對四年級來說就比較吃力。另外，覺得「沒達到預期」的孩子，成績其實也不差，他們的失望多半來自對自己的高要求。</p></section>
     <p class="subhead turn" style="margin-top:var(--space-5)">我的反思</p>
-    <blockquote class="pull"><p>「粗心」是一個很安全的答案，要讓孩子願意說「我其實不懂」，需要先讓他覺得說出來是安全的。</p><cite>── 摘自本篇反思</cite></blockquote>
     <h2>做完之後</h2>
     <div class="prose">
       <p>做這份反思單之前，我以為孩子最缺的是讀書方法。做完才發現，他們其實很會選方法，也知道自己準備得好不好，真正難的是誠實面對錯在哪裡。「粗心」是一個很安全的答案，要讓孩子願意說「我其實不懂」，需要先讓他覺得說出來是安全的。這也是我只給全班看匿名統計、個別資料只留給自己的原因。</p>
@@ -1802,9 +1823,7 @@ footer{background:var(--paper-deep);margin-top:var(--space-6)}
       <p>這也是我開始前沒有想到的事情，我以為我可以做得很好，結果就是怠惰了XD</p>
       <p>如果之後再做類似的挑戰，遇到比較長的假期，我想可以先替自己安排假期結束後第一天要做的事，不一定要馬上恢復到原本的標準。</p>
       <h3>03｜讓我想到平常的教學</h3>
-      <p>在整理這段紀錄時，我也想到自己平常在設計課程時，其實會做一些類似的事情。</p>
-      <p>像是先設定學習目標、觀察孩子實際的學習情形，遇到問題時再回頭調整原本的設計。</p>
-      <p>只是這次是把類似的做法用在自己的生活中，也讓我有機會從不同的角度理解這個過程。</p>
+      <p>在整理這段紀錄時，我也想到自己平常在設計課程時，其實會做一些類似的事情。像是先設定學習目標、觀察孩子實際的學習情形，遇到問題時再回頭調整原本的設計。只是這次是把類似的做法用在自己的生活中，也讓我有機會從不同的角度理解這個過程。</p>
     </div>
     <p class="label ed-end">TO BE CONTINUED</p>
   </div></div>
